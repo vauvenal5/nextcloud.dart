@@ -66,13 +66,11 @@ final class DockerContainerFactory extends TestTargetFactory<DockerContainerInst
 
   @override
   BuiltListMultimap<String, Version> getPresets() {
-    final files = Glob('packages/nextcloud_test_presets/docker/presets/**/*').listSync();
+    // Match only the category/version layout so category directories are not parsed as versions.
+    final files = Glob('packages/nextcloud_test_presets/docker/presets/*/*').listSync();
 
     return BuiltListMultimap<String, Version>.build((b) {
       for (final file in files) {
-        // Keep this on stdout so CI captures the path if version parsing fails.
-        // ignore: avoid_print
-        print('Parsing Docker preset file: ${file.path}');
         b.add(p.split(file.dirname).last, Version.parse(file.basename));
       }
     });
