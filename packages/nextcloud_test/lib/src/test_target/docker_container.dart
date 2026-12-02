@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:developer' as developer;
 import 'dart:math';
 
 import 'package:built_collection/built_collection.dart';
@@ -71,8 +70,9 @@ final class DockerContainerFactory extends TestTargetFactory<DockerContainerInst
 
     return BuiltListMultimap<String, Version>.build((b) {
       for (final file in files) {
-        // Show the preset file when its basename cannot be parsed as a version.
-        developer.log('Parsing Docker preset file: ${file.path}', name: 'nextcloud_test');
+        // Keep this on stdout so CI captures the path if version parsing fails.
+        // ignore: avoid_print
+        print('Parsing Docker preset file: ${file.path}');
         b.add(p.split(file.dirname).last, Version.parse(file.basename));
       }
     });
