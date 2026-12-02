@@ -70,6 +70,8 @@ final class DockerContainerFactory extends TestTargetFactory<DockerContainerInst
 
     return BuiltListMultimap<String, Version>.build((b) {
       for (final file in files) {
+        // Show the preset file when its basename cannot be parsed as a version.
+        print('Parsing Docker preset file: ${file.path}');
         b.add(p.split(file.dirname).last, Version.parse(file.basename));
       }
     });
